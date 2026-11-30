@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Каталог экипировки для пауэрлифтинга.">
+  <title>Каталог – PowerShop</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header>
+    <div class="site-header">
+      <a class="site-header__logo" href="index.html">
+        <img src="images/logo.webp" alt="PowerShop">
+      </a>
+      
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <span class="breadcrumbs__current">Каталог</span>
+    </nav>
+
+    <section class="section">
+      <h1>Каталог товаров</h1>
+      <p>Полный ассортимент экипировки для пауэрлифтинга.</p>
+    </section>
+
+    <section class="catalog-layout">
+      <aside class="catalog-filters">
+        <h2>Фильтры</h2>
+        <form class="filters-form" id="filters-form">
+          <fieldset>
+            <legend>Категория</legend>
+            <label><input type="checkbox" name="category" value="belts"> Пояса</label>
+            <label><input type="checkbox" name="category" value="wraps"> Бинты</label>
+            <label><input type="checkbox" name="category" value="knees"> Наколенники</label>
+          </fieldset>
+          <fieldset>
+            <legend>Цена</legend>
+            <label for="price-from">От</label>
+            <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+            <label for="price-to">До</label>
+            <input id="price-to" name="price-to" type="number" min="0" placeholder="10000">
+          </fieldset>
+          <button class="button button--primary" type="submit">Применить</button>
+        </form>
+      </aside>
+
+      <section class="catalog-products">
+        <h2>Список товаров</h2>
+        <div class="products-grid">
+
+          <article class="product-card product-card--featured" data-category="belts" data-price="5000">
+            <span class="product-card__badge">Хит</span>
+            <img class="product-card__image" src="images/belt.jpg" alt="Пояс для пауэрлифтинга">
+            <h3 class="product-card__title">Пояс для пауэрлифтинга</h3>
+            <p class="product-card__description">Кожаный пояс шириной 10 см для тяжёлых тренировок.</p>
+            <p class="product-card__price">Цена: 5000 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?item=belt">Подробнее</a>
+          </article>
+
+          <article class="product-card" data-category="wraps" data-price="1500">
+            <img class="product-card__image" src="images/wraps.jpg" alt="Кистевые бинты">
+            <h3 class="product-card__title">Кистевые бинты</h3>
+            <p class="product-card__description">Жёсткие бинты для фиксации кисти при жиме.</p>
+            <p class="product-card__price">Цена: 1500 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?item=wraps">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--discount" data-category="knees" data-price="3500">
+            <span class="product-card__badge">Скидка</span>
+            <img class="product-card__image" src="images/knee.jpg" alt="Наколенники">
+            <h3 class="product-card__title">Наколенники</h3>
+            <p class="product-card__description">Неопреновые наколенники для приседаний.</p>
+            <p class="product-card__price">Цена: 3500 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?item=knee">Подробнее</a>
+          </article>
+
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <button class="scroll-top" type="button" id="scroll-top" aria-label="Наверх">↑</button>
+</body>
+</html>
