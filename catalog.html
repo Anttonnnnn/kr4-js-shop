@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -7,16 +8,18 @@
   <title>Каталог – PowerShop</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
   <header>
     <div class="site-header">
       <a class="site-header__logo" href="index.html">
-        <img src="images/logo.webp" alt="PowerShop">
+        <img src="images/logo.WEBP" alt="PowerShop">
       </a>
-      
+
       <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -42,61 +45,161 @@
 
     <section class="section">
       <h1>Каталог товаров</h1>
-      <p>Полный ассортимент экипировки для пауэрлифтинга.</p>
+      <p>Экипировка для пауэрлифтинга и силовых тренировок.</p>
     </section>
 
     <section class="catalog-layout">
       <aside class="catalog-filters">
-        <h2>Фильтры</h2>
+        <h2>Поиск и фильтры</h2>
+
         <form class="filters-form" id="filters-form">
-          <fieldset>
-            <legend>Категория</legend>
-            <label><input type="checkbox" name="category" value="belts"> Пояса</label>
-            <label><input type="checkbox" name="category" value="wraps"> Бинты</label>
-            <label><input type="checkbox" name="category" value="knees"> Наколенники</label>
-          </fieldset>
+          <label for="product-search">Поиск товара</label>
+          <input id="product-search" type="search" placeholder="Введите название">
+
+          <label for="category-filter">Категория</label>
+          <select id="category-filter" name="category">
+            <option value="">Все категории</option>
+            <option value="Трико">Трико</option>
+            <option value="Коленные бинты">Коленные бинты</option>
+            <option value="Гетры">Гетры</option>
+            <option value="Лямки">Лямки</option>
+            <option value="Одежда">Одежда</option>
+            <option value="Налокотники">Налокотники</option>
+            <option value="Пояса">Пояса</option>
+            <option value="Кистевые бинты">Кистевые бинты</option>
+            <option value="Наколенники">Наколенники</option>
+          </select>
+
+          <label for="stock-filter">Наличие</label>
+          <select id="stock-filter" name="stock">
+            <option value="">Все товары</option>
+            <option value="available">В наличии</option>
+            <option value="unavailable">Нет в наличии</option>
+          </select>
+
           <fieldset>
             <legend>Цена</legend>
             <label for="price-from">От</label>
             <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
+
             <label for="price-to">До</label>
             <input id="price-to" name="price-to" type="number" min="0" placeholder="10000">
           </fieldset>
+
+          <label for="sort-select">Сортировка</label>
+          <select id="sort-select" name="sort">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="title-asc">По названию А–Я</option>
+            <option value="title-desc">По названию Я–А</option>
+          </select>
+
           <button class="button button--primary" type="submit">Применить</button>
+          <button class="button" id="reset-filters" type="reset">Сбросить фильтры</button>
         </form>
       </aside>
 
       <section class="catalog-products">
-        <h2>Список товаров</h2>
-        <div class="products-grid">
 
-          <article class="product-card product-card--featured" data-category="belts" data-price="5000">
-            <span class="product-card__badge">Хит</span>
-            <img class="product-card__image" src="images/belt.jpg" alt="Пояс для пауэрлифтинга">
-            <h3 class="product-card__title">Пояс для пауэрлифтинга</h3>
-            <p class="product-card__description">Кожаный пояс шириной 10 см для тяжёлых тренировок.</p>
-            <p class="product-card__price">Цена: 5000 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?item=belt">Подробнее</a>
-          </article>
+        <div class="cart-widget" id="cart-widget">
+          <button
+            class="cart-widget__trigger"
+            id="cart-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="cart-panel"
+          >
+            <span class="cart-widget__icon" aria-hidden="true">🛒</span>
+            <span class="cart-widget__label">Моя корзина</span>
+            <span class="cart-widget__count" id="cart-count">0</span>
+            <span class="cart-widget__arrow" aria-hidden="true">⌄</span>
+          </button>
 
-          <article class="product-card" data-category="wraps" data-price="1500">
-            <img class="product-card__image" src="images/wraps.jpg" alt="Кистевые бинты">
-            <h3 class="product-card__title">Кистевые бинты</h3>
-            <p class="product-card__description">Жёсткие бинты для фиксации кисти при жиме.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?item=wraps">Подробнее</a>
-          </article>
+          <div class="cart-panel" id="cart-panel" aria-hidden="true">
+            <div class="cart-panel__header">
+              <div>
+                <h2>Корзина</h2>
+                <p>Ваши выбранные товары</p>
+              </div>
+            </div>
 
-          <article class="product-card product-card--discount" data-category="knees" data-price="3500">
-            <span class="product-card__badge">Скидка</span>
-            <img class="product-card__image" src="images/knee.jpg" alt="Наколенники">
-            <h3 class="product-card__title">Наколенники</h3>
-            <p class="product-card__description">Неопреновые наколенники для приседаний.</p>
-            <p class="product-card__price">Цена: 3500 руб.</p>
-            <a class="button button--primary product-card__button" href="product.html?item=knee">Подробнее</a>
-          </article>
+            <div class="cart-panel__body">
+              <div class="cart-empty" id="cart-empty">
+                <span class="cart-empty__icon" aria-hidden="true">🛍️</span>
+                <p class="cart-empty__title">Пока здесь пусто</p>
+                <p class="cart-empty__text">Добавьте товары из каталога, чтобы собрать свой заказ.</p>
+              </div>
 
+              <div class="cart-items" id="cart-items"></div>
+            </div>
+
+            <div class="cart-panel__footer">
+              <div class="cart-total">
+              <span>Итого:</span>
+              <strong id="cart-total">0 руб.</strong>
+            </div>
+
+            <div class="promo-code">
+              <label for="promo-input">Промокод</label>
+              <div class="promo-code__controls">
+                <input
+                  type="text"
+                  id="promo-input"
+                  placeholder="Введите промокод"
+                  autocomplete="off"
+                >
+                <button type="button" id="promo-apply">Применить</button>
+              </div>
+              <p class="promo-code__message" id="promo-message" aria-live="polite"></p>
+              <div class="promo-code__discount" id="promo-discount" hidden>
+                <span>Скидка:</span>
+                <strong id="promo-discount-value">0 руб.</strong>
+              </div>
+              <div class="promo-code__final" id="promo-final" hidden>
+                <span>К оплате:</span>
+                <strong id="promo-final-value">0 руб.</strong>
+              </div>
+            </div>
+
+
+              <a class="button button--primary cart-checkout" href="order.html">
+                Перейти к оформлению
+                <span aria-hidden="true">→</span>
+              </a>
+
+              <button class="cart-clear" id="cart-clear" type="button">
+                Очистить корзину
+              </button>
+            </div>
+          </div>
         </div>
+
+        <div class="favorites-toolbar">
+          <div class="favorites-toolbar__info">
+            <span class="favorites-toolbar__icon" aria-hidden="true">♥</span>
+            <div>
+              <h2>Избранное</h2>
+              <p>Сохраняйте товары, которые вам понравились</p>
+            </div>
+          </div>
+
+          <button
+            class="favorites-toggle"
+            id="favorites-toggle"
+            type="button"
+            aria-pressed="false"
+          >
+            <span aria-hidden="true">♡</span>
+            <span>Показать избранное</span>
+            <span class="favorites-toggle__count" id="favorites-count">0</span>
+          </button>
+        </div>
+
+        <h2>Список товаров</h2>
+        <p id="products-count" aria-live="polite">Загрузка товаров...</p>
+        <div class="products-grid" id="products-grid"></div>
+        <p id="empty-message" hidden>По вашему запросу товары не найдены.</p>
       </section>
     </section>
   </main>
